@@ -1,4 +1,4 @@
-# AegisBank — Bank Fraud Detection Management System
+# Bank Fraud Detection Management System
 
 A complete, role-based bank fraud monitoring console built for the DBMS
 project. It combines a **MySQL 8.4** database that performs the fraud
