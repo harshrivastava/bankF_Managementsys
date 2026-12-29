@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Design tokens — enterprise banking palette
+   --------------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --color-primary: #172b4d;
+  --color-primary-light: #263b60;
+  --color-primary-dark: #10203a;
+  --color-canvas: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-accent: #3b82f6;
+  --color-accent-dark: #2563eb;
+  --color-success: #16a34a;
+  --color-success-dark: #15803d;
+  --color-warning: #f59e0b;
+  --color-warning-dark: #b45309;
+  --color-danger: #dc2626;
+  --color-danger-dark: #b91c1c;
+  --color-ink: #172033;
+  --color-muted: #667085;
+  --color-line: #e4e7ec;
+
+  --shadow-card: 0 1px 2px 0 rgb(16 24 40 / 0.05);
+  --shadow-pop: 0 12px 32px -8px rgb(16 24 40 / 0.18), 0 2px 6px -2px rgb(16 24 40 / 0.08);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  ::selection {
+    background-color: rgb(59 130 246 / 0.2);
+  }
+
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Shared table cell spacing */
+  .table-cell {
+    @apply px-4 py-3.5 align-middle whitespace-nowrap first:pl-5 last:pr-5;
+  }
+
+  .table-head {
+    @apply px-4 py-3 text-left text-[11px] font-semibold tracking-[0.06em] text-slate-500 uppercase whitespace-nowrap first:pl-5 last:pr-5;
+  }
+
+  .detail-label {
+    @apply text-xs font-medium tracking-wide text-slate-500 uppercase;
+  }
+
+  .detail-value {
+    @apply mt-1 text-sm font-medium text-ink;
+  }
+}
+
+/* Slim, unobtrusive scrollbars for tables and the sidebar */
+@layer utilities {
+  .scrollbar-slim {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(148 163 184 / 0.45) transparent;
+  }
+
+  .scrollbar-slim::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+
+  .scrollbar-slim::-webkit-scrollbar-thumb {
+    background-color: rgb(148 163 184 / 0.45);
+    border-radius: 9999px;
+  }
+}
